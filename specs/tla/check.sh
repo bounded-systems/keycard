@@ -24,11 +24,11 @@ JAR="${TLA2TOOLS:-$here/.tla2tools.jar}"
 JAR_URL="https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar"
 # v1.8.0 is upstream's ROLLING release ("The Clarke (rolling) release"): tlaplus's
 # own release bot re-uploads the jar under the same tag, so this digest goes stale
-# whenever it does (#23, and again 2026-12-06). There is no immutable 1.8 artifact
+# whenever it does (#23, and again 2026-12-06 and 2026-12-24). There is no immutable 1.8 artifact
 # (none on Maven Central). Re-pin only after the new bytes match the digest GitHub
 # reports for the asset (gh api repos/tlaplus/tlaplus/releases/tags/v1.8.0) and its
 # uploader is github-actions[bot].
-JAR_SHA="28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b"
+JAR_SHA="9b36e67cd0e1200c7c9cb7cb33ee3b23ace9df55d15e90a9a939f04a5a771ea1"
 
 if [ ! -f "$JAR" ]; then
   echo "fetching tla2tools v1.8.0 -> $JAR"
