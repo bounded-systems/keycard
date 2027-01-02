@@ -21,17 +21,17 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$here" || exit 1
 
 JAR="${TLA2TOOLS:-$here/.tla2tools.jar}"
-JAR_URL="https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar"
-# v1.8.0 is upstream's ROLLING release ("The Clarke (rolling) release"): tlaplus's
-# own release bot re-uploads the jar under the same tag, so this digest goes stale
-# whenever it does (#23, and again 2026-12-06 and 2026-12-24). There is no immutable 1.8 artifact
-# (none on Maven Central). Re-pin only after the new bytes match the digest GitHub
-# reports for the asset (gh api repos/tlaplus/tlaplus/releases/tags/v1.8.0) and its
-# uploader is github-actions[bot].
-JAR_SHA="9b36e67cd0e1200c7c9cb7cb33ee3b23ace9df55d15e90a9a939f04a5a771ea1"
+JAR_URL="https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar"
+# v1.7.4 is the latest FIXED release; its jar has not changed since August 2024.
+# Do not move this to v1.8.0: that is upstream's ROLLING release ("The Clarke
+# (rolling) release"), whose jar is re-uploaded under the same tag on each upstream
+# build, so a digest pinned to it goes stale within days (#23, #38, #42).
+# GitHub reports no digest for the v1.7.4 asset (it predates asset digests), so this
+# one was computed from a download of JAR_URL on 2027-01-01.
+JAR_SHA="936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
 
 if [ ! -f "$JAR" ]; then
-  echo "fetching tla2tools v1.8.0 -> $JAR"
+  echo "fetching tla2tools v1.7.4 -> $JAR"
   curl -fsSL --retry 3 --max-time 180 "$JAR_URL" -o "$JAR" || {
     echo "FAIL: could not fetch tla2tools; set \$TLA2TOOLS to a local copy" >&2; exit 1; }
 fi
